@@ -1,0 +1,33 @@
+#arrows {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#arrows button {
+    pointer-events: auto;
+    position: absolute;
+    font-size: 28px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: transform 0.15s, backgroun 0.15s;
+}
+
+#arrows button:hover {
+    background: #b7a57a;
+}
+
+#arrows .forward { left: 50%; bottom: 20%; transform: translateX(-50%); }
+#arrows .back    { left: 50%; bottom: 5%;  transform: translatex(-50%); }
+#arrows .left    { left: 5%;  top: 50%; }
+#arrows .right   { right: 5%; top: 50%; }
+
+/* Arrow placed with x/y percentage from scenes.json */
+#arrows button.custom {
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+}

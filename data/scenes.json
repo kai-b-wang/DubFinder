@@ -5,7 +5,9 @@
       "image": "photos/entrance.jpg",
       "label": "Main Entrance",
       "rooms": [],
-      "links": [{ "direction": "forward", "to": "commons" }]
+      "links": [
+        { "direction": "forward", "to": "commons", "x": 50, "y": 62 }
+      ]
     },
     {
       "id": "commons",
