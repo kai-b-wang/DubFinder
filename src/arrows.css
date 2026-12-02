@@ -20,8 +20,11 @@
   background: #b7a57a;
 }
 
-#arrows .forward { left: 50%; bottom: 20%; transform: translateX(-50%); }
-#arrows .back    { left: 50%; bottom: 5%;  transform: translateX(-50%); }
+/* Forward arrow moved to the top of the screen */
+#arrows .forward { left: 50%; top: 16px; transform: translateX(-50%); }
+
+/* Others back where they were */
+#arrows .back    { left: 50%; bottom: 5%; transform: translateX(-50%); }
 #arrows .left    { left: 5%;  top: 50%; }
 #arrows .right   { right: 5%; top: 50%; }
 
