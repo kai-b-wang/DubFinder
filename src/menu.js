@@ -2,6 +2,11 @@
 
 let items = []; // { room, sceneId, el }
 
+// Numbered rooms get "Suite" in front; named places show as-is.
+function displayName(room) {
+    return /^\d/.test(String(room)) ? "Suite " + room : String(room);
+}
+
 export function buildRoomMenu(scenes, onSelect) {
     const list = document.getElementById("room-list");
     const search = document.getElementById("room-search");
@@ -14,17 +19,18 @@ export function buildRoomMenu(scenes, onSelect) {
     const entries = [];
     scenes.forEach((scene) => {
         (scene.rooms || []).forEach((room) => {
-            entries.push({ room, sceneId: scene.id});
+            entries.push({ room, sceneId: scene.id });
         });
     });
 
     // Sort numerically so 134 comes before 171
-    entries.sort((a,b) =>
-        String(a.room).localeCompare(String(b.room), undefined, { numeric: true})
+    entries.sort((a, b) =>
+        String(a.room).localeCompare(String(b.room), undefined, { numeric: true })
     );
-    entries.forEach(( { room, sceneId }) => {
+
+    entries.forEach(({ room, sceneId }) => {
         const li = document.createElement("li");
-        li.textContent = "Room " + room;
+        li.textContent = displayName(room);
         li.dataset.sceneId = sceneId;
         li.tabIndex = 0;
         li.addEventListener("click", () => onSelect(room, sceneId));
@@ -35,12 +41,14 @@ export function buildRoomMenu(scenes, onSelect) {
         items.push({ room: String(room), sceneId, el: li });
     });
 
-    // Search Filter
+    // Search filter
     search.addEventListener("input", () => {
         const q = search.value.trim().toLowerCase();
-        let visible = 0; 
+        let visible = 0;
         items.forEach(({ room, el }) => {
-            const match = room.toLowerCase().includes(q) || ("Room " + room).includes(q);
+            const match =
+                room.toLowerCase().includes(q) ||
+                displayName(room).toLowerCase().includes(q);
             el.hidden = !match;
             if (match) visible++;
         });
@@ -54,9 +62,10 @@ export function buildRoomMenu(scenes, onSelect) {
         if (first) onSelect(first.room, first.sceneId);
     });
 }
-    // Highlight whichever room(s) are in the current scene
-    export function setActiveRoom(sceneId) {
-        items.forEach(( { sceneId: id, el }) =>{
-            el.classList.toggle("active", id === sceneId);
+
+// Highlight whichever room(s) are in the current scene
+export function setActiveRoom(sceneId) {
+    items.forEach(({ sceneId: id, el }) => {
+        el.classList.toggle("active", id === sceneId);
     });
 }

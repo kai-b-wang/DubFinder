@@ -51,6 +51,7 @@ async function init() {
 async function goToRoom(room, targetSceneId) {
     const myWalk = ++walkId;    // cancels any walk already in progress
     const startId = getCurrentSceneId();
+    console.log("start:", startId, "target:", targetSceneId, "known scenes:", Object.keys(sceneMap));
 
     if (startId === targetSceneId) {
         setStatus(`You're already at ${room}`, 1500);
