@@ -1,18 +1,24 @@
 {
   "scenes": [
     {
-      "id": "uaa-main-entrance",
-      "image": "photos/UAA_Advising_Main_Entrance.jpg",
-      "label": "Main Entrance",
+      "id": "commons",
+      "image": "photos/Commons.jpg",
+      "label": "Main Entrance (Commons)",
       "rooms": [],
-      "links": [{ "direction": "forward", "to": "broad-view-commons" }]
+      "keywords": ["commons", "lobby", "center", "entrance", "main"],
+      "links": [
+        { "direction": "back", "to": "broad-view-commons" },
+        { "direction": "left", "to": "hallway" },
+        { "direction": "right", "to": "main-stairs" },
+        { "direction": "forward", "to": "career-internship-center" }
+      ]
     },
     {
-      "id": "side-entrance",
-      "image": "photos/Side_Entrance.jpg",
-      "label": "Side Entrance",
+      "id": "uaa-main-entrance",
+      "image": "photos/UAA_Advising_Main_Entrance.jpg",
+      "label": "UAA Advising Entrance",
       "rooms": [],
-      "links": [{ "direction": "forward", "to": "commons" }]
+      "links": [{ "direction": "forward", "to": "broad-view-commons" }]
     },
     {
       "id": "broad-view-commons",
@@ -21,20 +27,8 @@
       "rooms": [],
       "links": [
         { "direction": "back", "to": "uaa-main-entrance" },
-        { "direction": "forward", "to": "commons" }
-      ]
-    },
-    {
-      "id": "commons",
-      "image": "photos/Commons.jpg",
-      "label": "Commons",
-      "rooms": [],
-      "links": [
-        { "direction": "back", "to": "broad-view-commons" },
-        { "direction": "left", "to": "hallway" },
-        { "direction": "right", "to": "main-stairs" },
-        { "direction": "forward", "to": "career-internship-center" },
-        { "direction": "back", "to": "side-entrance" }
+        { "direction": "forward", "to": "commons" },
+        { "direction": "left", "to": "suite-120" }
       ]
     },
     {
@@ -68,6 +62,7 @@
       "image": "photos/Restroom_Entrance.jpg",
       "label": "Restrooms",
       "rooms": [],
+      "keywords": ["restroom", "bathroom", "toilet"],
       "links": [{ "direction": "back", "to": "hallway" }]
     },
     {
@@ -75,6 +70,7 @@
       "image": "photos/Main_Stairs.jpg",
       "label": "Main Stairs",
       "rooms": [],
+      "keywords": ["stairs", "upstairs", "second floor"],
       "links": [
         { "direction": "back", "to": "commons" },
         { "direction": "forward", "to": "elevator" }
@@ -85,6 +81,7 @@
       "image": "photos/Elevator.jpg",
       "label": "Elevator",
       "rooms": [],
+      "keywords": ["elevator", "lift", "accessible"],
       "links": [
         { "direction": "back", "to": "main-stairs" },
         { "direction": "forward", "to": "electrical-100a" }
@@ -112,6 +109,7 @@
       "image": "photos/Career_Internship_Center.jpg",
       "label": "Career & Internship Center",
       "rooms": ["Career & Internship Center"],
+      "keywords": ["career", "internship", "jobs", "resume"],
       "links": [
         { "direction": "back", "to": "commons" },
         { "direction": "forward", "to": "undergrad-advising" }
@@ -122,7 +120,15 @@
       "image": "photos/Undergrad_Advising.jpg",
       "label": "Undergrad Advising",
       "rooms": ["Undergrad Advising"],
+      "keywords": ["advising", "advisor", "academic", "major"],
       "links": [{ "direction": "back", "to": "career-internship-center" }]
+    },
+    {
+      "id": "suite-120",
+      "image": "photos/Suite120.jpg",
+      "label": "Near Suite 120",
+      "rooms": ["120"],
+      "links": [{ "direction": "back", "to": "broad-view-commons" }]
     }
   ]
 }

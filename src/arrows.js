@@ -1,5 +1,12 @@
 const SYMBOLS = { forward: "↑", back: "↓", left: "←", right: "→" };
 
+const LABELS = {
+    forward: "Go forward",
+    back: "Go back",
+    left: "Go left",
+    right: "Go right",
+};
+
 // Draws one button per link. If a link has x and y (percent of the image),
 // the arrow is placed there. Otherwise it uses the default spot for its direction.
 export function renderArrows(links, onNavigate) {
@@ -10,7 +17,8 @@ export function renderArrows(links, onNavigate) {
         const btn = document.createElement("button");
         btn.className = "arrow " + link.direction;
         btn.textContent = SYMBOLS[link.direction] || "•";
-        btn.setAttribute("aria-label", "Go " + link.direction);
+        btn.setAttribute("aria-label", LABELS[link.direction] || "Go");
+        btn.title = LABELS[link.direction] || "";
 
         if (typeof link.x === "number" && typeof link.y === "number") {
             btn.classList.add("custom");
