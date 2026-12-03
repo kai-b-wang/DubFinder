@@ -20,10 +20,28 @@
   background: #b7a57a;
 }
 
-#arrows .forward { left: 50%; bottom: 20%; transform: translateX(-50%); }
-#arrows .back    { left: 50%; bottom: 5%;  transform: translateX(-50%); }
-#arrows .left    { left: 5%;  top: 50%; }
-#arrows .right   { right: 5%; top: 50%; }
+#arrows .forward {
+  left: 50%;
+  top: 5%;
+  bottom: auto;
+  transform: translateX(-50%);
+}
+
+#arrows .back {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+}
+
+#arrows .left {
+  left: 5%;
+  top: 50%;
+}
+
+#arrows .right {
+  right: 5%;
+  top: 50%;
+}
 
 /* Arrow placed with x/y percentages from scenes.json */
 #arrows button.custom {
