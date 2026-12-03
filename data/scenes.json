@@ -3,6 +3,7 @@
     {
       "id": "commons",
       "image": "photos/Commons.jpg",
+      "map": { "x": 88, "y": 190, "heading": 90 },
       "label": "Main Entrance (Commons)",
       "rooms": [],
       "keywords": ["commons", "lobby", "center", "entrance", "main"],
@@ -16,6 +17,7 @@
     {
       "id": "uaa-main-entrance",
       "image": "photos/UAA_Advising_Main_Entrance.jpg",
+      "map": { "x": 200, "y": 172, "heading": 0 },
       "label": "UAA Advising Entrance",
       "rooms": [],
       "links": [{ "direction": "forward", "to": "broad-view-commons" }]
@@ -23,6 +25,7 @@
     {
       "id": "broad-view-commons",
       "image": "photos/Broad_View_Commons.jpg",
+      "map": { "x": 142, "y": 185, "heading": 90 },
       "label": "Commons (wide view)",
       "rooms": [],
       "links": [
@@ -34,6 +37,7 @@
     {
       "id": "hallway",
       "image": "photos/Hallway.jpg",
+      "map": { "x": 114, "y": 259, "heading": 90 },
       "label": "Hallway",
       "rooms": [],
       "links": [
@@ -46,6 +50,7 @@
     {
       "id": "suite-134",
       "image": "photos/Suite134.jpg",
+      "map": { "x": 312, "y": 256, "heading": 0 },
       "label": "Near Suite 134",
       "rooms": ["134"],
       "links": [{ "direction": "back", "to": "hallway" }]
@@ -53,6 +58,7 @@
     {
       "id": "suite-171",
       "image": "photos/Suite171.jpg",
+      "map": { "x": 300, "y": 185, "heading": 90 },
       "label": "Near Suite 171",
       "rooms": ["171"],
       "links": [{ "direction": "back", "to": "hallway" }]
@@ -60,6 +66,7 @@
     {
       "id": "restroom-entrance",
       "image": "photos/Restroom_Entrance.jpg",
+      "map": { "x": 165, "y": 258, "heading": 0 },
       "label": "Restrooms",
       "rooms": [],
       "keywords": ["restroom", "bathroom", "toilet"],
@@ -68,6 +75,7 @@
     {
       "id": "main-stairs",
       "image": "photos/Main_Stairs.jpg",
+      "map": { "x": 76, "y": 160, "heading": 0 },
       "label": "Main Stairs",
       "rooms": [],
       "keywords": ["stairs", "upstairs", "second floor"],
@@ -79,6 +87,7 @@
     {
       "id": "elevator",
       "image": "photos/Elevator.jpg",
+      "map": { "x": 108, "y": 160, "heading": 0 },
       "label": "Elevator",
       "rooms": [],
       "keywords": ["elevator", "lift", "accessible"],
@@ -90,6 +99,7 @@
     {
       "id": "electrical-100a",
       "image": "photos/100A_Electrical.jpg",
+      "map": { "x": 238, "y": 262, "heading": 180 },
       "label": "100A Electrical",
       "rooms": ["100A"],
       "links": [
@@ -100,6 +110,7 @@
     {
       "id": "communications-100b",
       "image": "photos/100B_Communications.jpg",
+      "map": { "x": 212, "y": 262, "heading": 180 },
       "label": "100B Communications",
       "rooms": ["100B"],
       "links": [{ "direction": "back", "to": "electrical-100a" }]
@@ -107,6 +118,7 @@
     {
       "id": "career-internship-center",
       "image": "photos/Career_Internship_Center.jpg",
+      "map": { "x": 236, "y": 199, "heading": 180 },
       "label": "Career & Internship Center",
       "rooms": ["Career & Internship Center"],
       "keywords": ["career", "internship", "jobs", "resume"],
@@ -118,6 +130,7 @@
     {
       "id": "undergrad-advising",
       "image": "photos/Undergrad_Advising.jpg",
+      "map": { "x": 142, "y": 167, "heading": 0 },
       "label": "Undergrad Advising",
       "rooms": ["Undergrad Advising"],
       "keywords": ["advising", "advisor", "academic", "major"],
@@ -126,6 +139,7 @@
     {
       "id": "suite-120",
       "image": "photos/Suite120.jpg",
+      "map": { "x": 288, "y": 262, "heading": 180 },
       "label": "Near Suite 120",
       "rooms": ["120"],
       "links": [{ "direction": "back", "to": "broad-view-commons" }]

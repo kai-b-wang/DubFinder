@@ -1,7 +1,9 @@
 import { renderArrows } from "./arrows.js";
+import { playTransition } from "./transition.js";
 
 let scenes = {};
 let currentId = null;
+let photoRequest = 0;   // incremented so only the newest photo is shown
 
 const KEY_TO_DIRECTION = {
     ArrowUp: "forward",
@@ -26,30 +28,56 @@ export function showScene(id) {
         console.warn("Unknown scene:", id);
         return;
     }
+    // The link we are following decides which way the transition moves
+    const link = currentId && (scenes[currentId].links || []).find((l) => l.to === id);
     currentId = id;
 
-    const img = document.getElementById("scene-image");
     const label = document.getElementById("scene-label");
     label.textContent = scene.label;
 
-    if (scene.image) {
-        img.style.visibility = "visible";
-        img.onerror = () => {
-            label.textContent = scene.label + " (photo missing)";
-            console.warn("Could not load photo:", img.src);
-        };
-        img.src = "../" + scene.image;
-    } else {
-        img.removeAttribute("src");
-        img.style.visibility = "hidden";
-        label.textContent = scene.label + " (not photographed yet)";
-    }
-    img.alt = scene.label;
+    if (!scene.image) label.textContent = scene.label + " (not photographed yet)";
+    showPhoto(scene, link);
 
     renderArrows(scene.links || [], showScene);
     preloadNeighbors(scene);
 
     document.dispatchEvent(new CustomEvent("scenechange", { detail: { id } }));
+}
+
+// Puts the scene's photo on top of the old one, then removes the old one.
+// The old photo stays up until the new one has loaded, so there is no flash.
+async function showPhoto(scene, link) {
+    const request = ++photoRequest;
+    const layer = document.getElementById("photos");
+
+    const img = new Image();
+    img.className = "scene-image";
+    img.alt = scene.label;
+    let loaded = false;
+    if (scene.image) {
+        img.src = "../" + scene.image;
+        try {
+            await img.decode();
+            loaded = true;
+        } catch {
+            console.warn("Could not load photo:", img.src);
+        }
+    }
+    if (request !== photoRequest) return;   // user already moved on
+
+    if (!loaded) {
+        if (scene.image) document.getElementById("scene-label").textContent = scene.label + " (photo missing)";
+        layer.replaceChildren();
+        return;
+    }
+
+    // Keep only the top photo if a previous transition is still running
+    const old = layer.lastElementChild;
+    layer.replaceChildren(...(old ? [old, img] : [img]));
+    if (!old) return;
+    old.getAnimations().forEach((a) => a.cancel());
+    await playTransition(old, img, link);
+    old.remove();
 }
 
 // Load neighboring photos in the background so walking feels instant

@@ -13,7 +13,8 @@ This prototype covers the main entrance to [FILL IN: wing/hallway] of Mary Gates
 ## Features
 
 - Photo-based hallway viewer, similar to Google Street View
-- Directional arrows to move between connected photos
+- Directional arrows to move between connected photos, with a Street View style transition
+- Minimap showing where you are and which way you are facing (an approximate schematic, not an official floor plan)
 - Side menu of rooms with search, and the current room highlighted
 - Click a room and the app finds the shortest route (BFS) and walks you there scene by scene
 
@@ -27,7 +28,8 @@ This prototype covers the main entrance to [FILL IN: wing/hallway] of Mary Gates
 
 ```
 DubFinder-repo/
-├── data/scenes.json     # the map: scenes, links between them, rooms
+├── data/scenes.json     # the map: scenes, links between them, rooms, minimap positions
+├── data/mgh-floor1.svg  # approximate floor 1 schematic for the minimap
 ├── photos/              # compressed hallway photos
 ├── src/
 │   ├── index.html
@@ -35,6 +37,8 @@ DubFinder-repo/
 │   ├── menu.js / .css   # room list, search, highlight
 │   ├── viewer.js / .css # photo display
 │   ├── arrows.js / .css # directional arrows
+│   ├── transition.js    # movement animation between photos
+│   ├── minimap.js / .css # floor map with current position
 │   ├── pathfinding.js   # BFS route finder
 │   └── style.css
 └── docs/                # slides and presentation assets

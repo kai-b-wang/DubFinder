@@ -5,16 +5,17 @@
     overflow: hidden;
 }
 
-#scene-image{
+#photos {
+    position: absolute;
+    inset: 0;
+}
+
+.scene-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 1;
-    transition: opacity 0.25s ease;
-}
-
-#scene-image.loading {
-    opacity: 0.3;
 }
 
 #scene-label {

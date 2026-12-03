@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 50 500 290" font-family="system-ui, sans-serif">
+  <!-- Approximate schematic of Mary Gates Hall, floor 1. North is left.
+       Not an official floor plan. Drawn from: the building outline in the iSchool
+       third-floor ADA map, UW Event Services' Commons diagram (33 x 124 ft), and
+       the signs visible in our own photos. -->
+  <path d="M35 62H130V74H335V95H385V70H510V155H457V305H388V328H348V302H130V325H45V212H58V130H35Z"
+        fill="#ece8f3" stroke="#4b2e83" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#8f7fb0" stroke-width="1.5">
+    <path d="M58 130H128V250H350V270H100V212H58Z"/>            <!-- lobby + hallway -->
+    <rect x="128" y="160" width="188" height="50" fill="#f4ecd6"/> <!-- Commons -->
+    <rect x="316" y="160" width="34" height="50"/>              <!-- 171 -->
+    <rect x="128" y="74" width="188" height="86"/>              <!-- advising -->
+    <rect x="200" y="210" width="130" height="40"/>             <!-- 134 -->
+    <rect x="270" y="270" width="70" height="32"/>              <!-- 120 -->
+  </g>
+  <g fill="#32006e" font-size="15" text-anchor="middle">
+    <text x="222" y="122">Advising</text>
+    <text x="222" y="190" font-weight="700">Commons</text>
+    <text x="333" y="190" font-size="13">171</text>
+    <text x="265" y="236">134</text>
+    <text x="305" y="292">120</text>
+    <text x="448" y="325" font-size="16" font-weight="700">← N</text>
+  </g>
+</svg>

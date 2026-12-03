@@ -1,9 +1,10 @@
 import { showScene, getCurrentSceneId, initViewer } from "./viewer.js";
 import { findPath } from "./pathfinding.js";
 import { buildRoomMenu, setActiveRoom } from "./menu.js";
+import { initMinimap } from "./minimap.js";
 import { findDestination } from "./ask.js";   // <-- NEW
 
-const STEP_DELAY_MS = 600;
+const STEP_DELAY_MS = 1100;   // longer than the photo transition
 let walkId = 0;       // incremented to cancel an in-progress walk
 let sceneMap = {};    // id -> scene, passed to findPath
 
@@ -23,6 +24,7 @@ async function init() {
 
     buildRoomMenu(data.scenes, goToRoom);
     initViewer(data.scenes);
+    initMinimap(data.scenes);
 
     // ---- NEW: "Where do you want to go?" box ----
     const askBox = document.getElementById("ask-box");

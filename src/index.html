@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="viewer.css" />
   <link rel="stylesheet" href="arrows.css" />
   <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="minimap.css" />
 </head>
 <body>
   <aside id="sidebar">
@@ -18,10 +19,17 @@
     <p id="no-results" hidden>No matching rooms</p>
   </aside>
   <main id="viewer">
-    <img id="scene-image" alt="Hallway view" />
+    <div id="photos"></div>
     <div id="arrows"></div>
     <div id="scene-label"></div>
     <div id="status" hidden></div>
+    <figure id="minimap">
+      <div class="map">
+        <img src="../data/mgh-floor1.svg" alt="Approximate map of Mary Gates Hall, floor 1" />
+        <svg id="minimap-overlay" aria-hidden="true"></svg>
+      </div>
+      <figcaption>MGH Floor 1 (approximate)</figcaption>
+    </figure>
   </main>
   <script type="module" src="main.js"></script>
 </body>
