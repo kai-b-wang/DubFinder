@@ -61,16 +61,6 @@ Then open http://localhost:8000/src/ in your browser. (Python is used here only 
 | Peter Yin | Photos / Data collection |
 | Laksh Patel | Presentation / Pitch |
 
-## Timeline
-
-| Task | Owner | Due |
-|---|---|---|
-| Photograph MGH 1st floor | Peter | 11/19 |
-| Prototype v1 (viewer, arrows, room menu) | Ryan, Kai, Aryan | 11/30 |
-| Peer and TA/instructor feedback | All | 12/1 to 12/4 |
-| Prototype refinements | Ryan, Kai, Aryan | 12/7 |
-| Slide deck and pitch | Andy, Laksh, all | 12/9 |
-
 ## Contributing
 
 1. Create a branch: `git checkout -b feature/your-feature-name`
