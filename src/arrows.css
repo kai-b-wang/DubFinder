@@ -4,54 +4,83 @@
   pointer-events: none;
 }
 
-#arrows button {
-  pointer-events: auto;
+/* A square tilted back so the arrows look painted on the floor */
+#arrows .floor {
   position: absolute;
-  font-size: 28px;
-  padding: 8px 14px;
+  left: 50%;
+  bottom: -14px;
+  width: 230px;
+  height: 230px;
+  margin-left: -115px;
+  transform: perspective(520px) rotateX(56deg);
+  filter: drop-shadow(0 5px 1px rgba(0, 0, 0, 0.55));
+  animation: arrows-in 0.35s ease-out 0.25s backwards;
+}
+
+@keyframes arrows-in {
+  from { opacity: 0; }
+}
+
+#arrows button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 64px;
+  padding: 0;
   border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
+  background: none;
   cursor: pointer;
-  transition: transform 0.15s, background 0.15s;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-76px);
 }
 
-#arrows button:hover {
-  background: #b7a57a;
+#arrows svg {
+  display: block;
+  width: 72px;
+  margin: auto;
+  fill: rgba(255, 255, 255, 0.88);
+  transition: transform 0.15s, fill 0.15s;
 }
 
-#arrows .forward {
-  left: 50%;
-  top: 5%;
-  bottom: auto;
-  transform: translateX(-50%);
+#arrows button:hover svg,
+#arrows button:focus-visible svg {
+  fill: #ffd966;
+  transform: translateY(-5px) scale(1.08);
 }
 
-#arrows .back {
-  left: 50%;
-  bottom: 5%;
-  transform: translateX(-50%);
+#arrows button:focus-visible {
+  outline: 2px solid #ffd966;
+  border-radius: 8px;
 }
 
-#arrows .left {
-  left: 5%;
-  top: 50%;
-}
-
-#arrows .right {
-  right: 5%;
-  top: 50%;
-}
-
-/* Same spot, looking the other way */
+/* Same spot, looking the other way: sits in the middle of the arrows */
 #arrows .turn {
-  right: calc(50% + 44px); /* left of the back arrow, clear of the minimap */
-  bottom: 5%;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+}
+
+#arrows .turn svg {
+  width: 50px;
+}
+
+#arrows .turn:hover svg,
+#arrows .turn:focus-visible svg {
+  transform: rotate(-30deg);
 }
 
 /* Arrow placed with x/y percentages from scenes.json */
 #arrows button.custom {
-  right: auto;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) perspective(300px) rotateX(50deg) rotate(var(--angle));
+  filter: drop-shadow(0 4px 1px rgba(0, 0, 0, 0.55));
+}
+
+/* Narrow screens: center the arrows in the space left of the minimap */
+@media (max-width: 1100px) {
+  #arrows .floor { left: calc((100% - 216px) / 2); }
+}
+
+@media (max-width: 600px) {
+  #arrows .floor { left: calc((100% - 158px) / 2); }
 }

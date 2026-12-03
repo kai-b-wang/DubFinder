@@ -27,11 +27,13 @@
 #minimap .cone { fill: #1a73e8; opacity: 0.45; }
 #minimap .marker { transition: transform 0.7s ease-in-out; }
 
+@media (max-width: 1100px) {
+    #minimap { width: 200px; }
+}
+
 @media (max-width: 600px) {
     #minimap { width: 150px; right: 8px; bottom: 8px; padding: 4px; }
     #minimap figcaption { font-size: 9px; }
-    /* keep messages clear of the map */
-    #viewer #status { top: 84px; bottom: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

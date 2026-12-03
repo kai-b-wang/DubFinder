@@ -38,7 +38,7 @@ export function showScene(id) {
     if (!scene.image) label.textContent = scene.label + " (not photographed yet)";
     showPhoto(scene, link);
 
-    renderArrows(scene.links || [], showScene);
+    renderArrows(scene.links || [], showScene, (to) => (scenes[to] ? scenes[to].label : to));
     preloadNeighbors(scene);
 
     document.dispatchEvent(new CustomEvent("scenechange", { detail: { id } }));
