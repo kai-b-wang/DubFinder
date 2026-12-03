@@ -9,6 +9,7 @@ const MOVES = {
     back: { out: "scale(1)", in: "scale(1.6)" },
     left: { out: "translateX(45%) scale(1.15)", in: "translateX(-45%) scale(1.15)" },
     right: { out: "translateX(-45%) scale(1.15)", in: "translateX(45%) scale(1.15)" },
+    turn: { out: "translateX(-70%) scale(1.15)", in: "translateX(70%) scale(1.15)" },
 };
 
 // Animates oldImg out and newImg in. Resolves when finished or cancelled.

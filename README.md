@@ -14,7 +14,7 @@ This prototype covers the main entrance to [FILL IN: wing/hallway] of Mary Gates
 
 - Photo-based hallway viewer, similar to Google Street View
 - Directional arrows to move between connected photos, with a Street View style transition
-- Minimap showing where you are and which way you are facing (an approximate schematic, not an official floor plan)
+- Minimap showing where you are and which way you are facing (floor plan: [UW Undergraduate Academic Affairs](https://www.washington.edu/uaa/img/mgh/first.jpg), 2007, so some room numbers have changed)
 - Side menu of rooms with search, and the current room highlighted
 - Click a room and the app finds the shortest route (BFS) and walks you there scene by scene
 
@@ -29,7 +29,7 @@ This prototype covers the main entrance to [FILL IN: wing/hallway] of Mary Gates
 ```
 DubFinder-repo/
 ├── data/scenes.json     # the map: scenes, links between them, rooms, minimap positions
-├── data/mgh-floor1.svg  # approximate floor 1 schematic for the minimap
+├── data/mgh-floor1.png  # UW floor 1 plan for the minimap
 ├── photos/              # compressed hallway photos
 ├── src/
 │   ├── index.html

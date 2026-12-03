@@ -43,6 +43,12 @@
   top: 50%;
 }
 
+/* Same spot, looking the other way */
+#arrows .turn {
+  right: calc(50% + 44px); /* left of the back arrow, clear of the minimap */
+  bottom: 5%;
+}
+
 /* Arrow placed with x/y percentages from scenes.json */
 #arrows button.custom {
   right: auto;

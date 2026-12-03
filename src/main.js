@@ -4,7 +4,7 @@ import { buildRoomMenu, setActiveRoom } from "./menu.js";
 import { initMinimap } from "./minimap.js";
 import { findDestination } from "./ask.js";   // <-- NEW
 
-const STEP_DELAY_MS = 1100;   // longer than the photo transition
+const STEP_DELAY_MS = 950;   // longer than the photo transition
 let walkId = 0;       // incremented to cancel an in-progress walk
 let sceneMap = {};    // id -> scene, passed to findPath
 

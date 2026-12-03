@@ -2,7 +2,7 @@
     position: absolute;
     right: 16px;
     bottom: 16px;
-    width: 260px;
+    width: 320px;
     margin: 0;
     padding: 6px;
     background: rgba(255, 255, 255, 0.92);
@@ -22,13 +22,13 @@
     color: #32006e;
 }
 
-#minimap .stop { fill: #8f7fb0; }
-#minimap .you { fill: #1a73e8; stroke: white; stroke-width: 3; }
-#minimap .cone { fill: #1a73e8; opacity: 0.35; }
+#minimap .stop { fill: #32006e; }
+#minimap .you { fill: #1a73e8; stroke: white; stroke-width: 2.5; }
+#minimap .cone { fill: #1a73e8; opacity: 0.45; }
 #minimap .marker { transition: transform 0.7s ease-in-out; }
 
 @media (max-width: 600px) {
-    #minimap { width: 140px; right: 8px; bottom: 8px; padding: 4px; }
+    #minimap { width: 150px; right: 8px; bottom: 8px; padding: 4px; }
     #minimap figcaption { font-size: 9px; }
     /* keep messages clear of the map */
     #viewer #status { top: 84px; bottom: auto; }

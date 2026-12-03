@@ -3,146 +3,431 @@
     {
       "id": "commons",
       "image": "photos/Commons.jpg",
-      "map": { "x": 88, "y": 190, "heading": 90 },
+      "map": { "x": 57, "y": 181, "heading": 90 },
       "label": "Main Entrance (Commons)",
       "rooms": [],
       "keywords": ["commons", "lobby", "center", "entrance", "main"],
       "links": [
-        { "direction": "back", "to": "broad-view-commons" },
-        { "direction": "left", "to": "hallway" },
-        { "direction": "right", "to": "main-stairs" },
-        { "direction": "forward", "to": "career-internship-center" }
+        { "direction": "forward", "to": "commons-1" },
+        { "direction": "left", "to": "main-stairs" },
+        { "direction": "turn", "to": "lobby-doors" }
       ]
-    },
-    {
-      "id": "uaa-main-entrance",
-      "image": "photos/UAA_Advising_Main_Entrance.jpg",
-      "map": { "x": 200, "y": 172, "heading": 0 },
-      "label": "UAA Advising Entrance",
-      "rooms": [],
-      "links": [{ "direction": "forward", "to": "broad-view-commons" }]
-    },
-    {
-      "id": "broad-view-commons",
-      "image": "photos/Broad_View_Commons.jpg",
-      "map": { "x": 142, "y": 185, "heading": 90 },
-      "label": "Commons (wide view)",
-      "rooms": [],
-      "links": [
-        { "direction": "back", "to": "uaa-main-entrance" },
-        { "direction": "forward", "to": "commons" },
-        { "direction": "left", "to": "suite-120" }
-      ]
-    },
-    {
-      "id": "hallway",
-      "image": "photos/Hallway.jpg",
-      "map": { "x": 114, "y": 259, "heading": 90 },
-      "label": "Hallway",
-      "rooms": [],
-      "links": [
-        { "direction": "back", "to": "commons" },
-        { "direction": "forward", "to": "suite-134" },
-        { "direction": "left", "to": "restroom-entrance" },
-        { "direction": "right", "to": "suite-171" }
-      ]
-    },
-    {
-      "id": "suite-134",
-      "image": "photos/Suite134.jpg",
-      "map": { "x": 312, "y": 256, "heading": 0 },
-      "label": "Near Suite 134",
-      "rooms": ["134"],
-      "links": [{ "direction": "back", "to": "hallway" }]
-    },
-    {
-      "id": "suite-171",
-      "image": "photos/Suite171.jpg",
-      "map": { "x": 300, "y": 185, "heading": 90 },
-      "label": "Near Suite 171",
-      "rooms": ["171"],
-      "links": [{ "direction": "back", "to": "hallway" }]
-    },
-    {
-      "id": "restroom-entrance",
-      "image": "photos/Restroom_Entrance.jpg",
-      "map": { "x": 165, "y": 258, "heading": 0 },
-      "label": "Restrooms",
-      "rooms": [],
-      "keywords": ["restroom", "bathroom", "toilet"],
-      "links": [{ "direction": "back", "to": "hallway" }]
     },
     {
       "id": "main-stairs",
       "image": "photos/Main_Stairs.jpg",
-      "map": { "x": 76, "y": 160, "heading": 0 },
+      "map": { "x": 59, "y": 172, "heading": 0 },
       "label": "Main Stairs",
       "rooms": [],
       "keywords": ["stairs", "upstairs", "second floor"],
       "links": [
-        { "direction": "back", "to": "commons" },
-        { "direction": "forward", "to": "elevator" }
+        { "direction": "forward", "to": "elevator" },
+        { "direction": "right", "to": "commons" }
       ]
     },
     {
       "id": "elevator",
       "image": "photos/Elevator.jpg",
-      "map": { "x": 108, "y": 160, "heading": 0 },
+      "map": { "x": 82, "y": 175, "heading": 30 },
       "label": "Elevator",
       "rooms": [],
       "keywords": ["elevator", "lift", "accessible"],
       "links": [
-        { "direction": "back", "to": "main-stairs" },
-        { "direction": "forward", "to": "electrical-100a" }
+        { "direction": "left", "to": "main-stairs" }
       ]
     },
     {
-      "id": "electrical-100a",
-      "image": "photos/100A_Electrical.jpg",
-      "map": { "x": 238, "y": 262, "heading": 180 },
-      "label": "100A Electrical",
-      "rooms": ["100A"],
+      "id": "lobby-doors",
+      "image": "photos/Lobby_Doors.jpg",
+      "map": { "x": 104, "y": 180, "heading": 285 },
+      "label": "Doors to Main Lobby",
+      "rooms": [],
+      "keywords": ["exit"],
       "links": [
-        { "direction": "back", "to": "elevator" },
-        { "direction": "forward", "to": "communications-100b" }
+        { "direction": "forward", "to": "commons" },
+        { "direction": "right", "to": "commons-corner" }
       ]
     },
     {
-      "id": "communications-100b",
-      "image": "photos/100B_Communications.jpg",
-      "map": { "x": 212, "y": 262, "heading": 180 },
-      "label": "100B Communications",
-      "rooms": ["100B"],
-      "links": [{ "direction": "back", "to": "electrical-100a" }]
+      "id": "commons-1",
+      "image": "photos/Commons_1.jpg",
+      "map": { "x": 117, "y": 179, "heading": 90 },
+      "label": "Commons (north end)",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "commons-2" },
+        { "direction": "right", "to": "hallway" },
+        { "direction": "turn", "to": "commons-corner" },
+        { "direction": "back", "to": "commons" }
+      ]
+    },
+    {
+      "id": "commons-2",
+      "image": "photos/Commons_2.jpg",
+      "map": { "x": 125, "y": 179, "heading": 90 },
+      "label": "Commons",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "commons-3" },
+        { "direction": "back", "to": "commons-1" }
+      ]
+    },
+    {
+      "id": "commons-3",
+      "image": "photos/Commons_3.jpg",
+      "map": { "x": 153, "y": 179, "heading": 90 },
+      "label": "Commons",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "commons-4" },
+        { "direction": "left", "to": "uaa-main-entrance" },
+        { "direction": "back", "to": "commons-2" }
+      ]
+    },
+    {
+      "id": "commons-4",
+      "image": "photos/Commons_4.jpg",
+      "map": { "x": 206, "y": 179, "heading": 90 },
+      "label": "Commons (middle)",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "commons-5" },
+        { "direction": "right", "to": "career-internship-center" },
+        { "direction": "back", "to": "commons-3" }
+      ]
+    },
+    {
+      "id": "commons-5",
+      "image": "photos/Suite171.jpg",
+      "map": { "x": 245, "y": 179, "heading": 90 },
+      "label": "Commons (south end)",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "suite-171" },
+        { "direction": "back", "to": "commons-4" }
+      ]
+    },
+    {
+      "id": "uaa-main-entrance",
+      "image": "photos/UAA_Advising_Main_Entrance.jpg",
+      "map": { "x": 171, "y": 170, "heading": 0 },
+      "label": "UAA Advising Entrance (Suite 141)",
+      "rooms": ["141"],
+      "links": [
+        { "direction": "right", "to": "commons-3" }
+      ]
     },
     {
       "id": "career-internship-center",
       "image": "photos/Career_Internship_Center.jpg",
-      "map": { "x": 236, "y": 199, "heading": 180 },
+      "map": { "x": 203, "y": 187, "heading": 180 },
       "label": "Career & Internship Center",
       "rooms": ["Career & Internship Center"],
       "keywords": ["career", "internship", "jobs", "resume"],
       "links": [
-        { "direction": "back", "to": "commons" },
-        { "direction": "forward", "to": "undergrad-advising" }
+        { "direction": "left", "to": "commons-4" }
+      ]
+    },
+    {
+      "id": "suite-171",
+      "image": "photos/Suite171_Entrance.jpg",
+      "map": { "x": 272, "y": 179, "heading": 90 },
+      "label": "Suite 171 (Experiential Learning & Diversity)",
+      "rooms": ["171"],
+      "keywords": ["research", "experiential"],
+      "links": [
+        { "direction": "left", "to": "commons-se" },
+        { "direction": "right", "to": "south-hall-1" },
+        { "direction": "back", "to": "commons-5" }
+      ]
+    },
+    {
+      "id": "commons-se",
+      "image": "photos/Commons_SE_Corner.jpg",
+      "map": { "x": 277, "y": 165, "heading": 20 },
+      "label": "Commons (southeast corner)",
+      "rooms": [],
+      "keywords": ["vending"],
+      "links": [
+        { "direction": "forward", "to": "snack-hall" },
+        { "direction": "right", "to": "suite-171" }
+      ]
+    },
+    {
+      "id": "snack-hall",
+      "image": "photos/Snack_Hall.jpg",
+      "map": { "x": 291, "y": 148, "heading": 90 },
+      "label": "Snack Hallway",
+      "rooms": [],
+      "keywords": ["vending", "snacks", "food", "water"],
+      "links": [
+        { "direction": "back", "to": "commons-se" }
+      ]
+    },
+    {
+      "id": "south-hall-1",
+      "image": "photos/South_Hall_1.jpg",
+      "map": { "x": 283, "y": 198, "heading": 180 },
+      "label": "South Hallway",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "south-hall-2" },
+        { "direction": "left", "to": "suite-171" }
+      ]
+    },
+    {
+      "id": "south-hall-2",
+      "image": "photos/South_Hall_2.jpg",
+      "map": { "x": 283, "y": 224, "heading": 180 },
+      "label": "South Hallway",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "south-hall-3" },
+        { "direction": "back", "to": "south-hall-1" }
+      ]
+    },
+    {
+      "id": "south-hall-3",
+      "image": "photos/South_Hall_3.jpg",
+      "map": { "x": 284, "y": 247, "heading": 120 },
+      "label": "South Hallway (by 136)",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "south-lobby" },
+        { "direction": "right", "to": "room-136" },
+        { "direction": "back", "to": "south-hall-2" }
+      ]
+    },
+    {
+      "id": "room-136",
+      "image": "photos/Room136.jpg",
+      "map": { "x": 295, "y": 257, "heading": 180 },
+      "label": "136 Conference Room",
+      "rooms": ["136"],
+      "keywords": ["conference", "meeting"],
+      "links": [
+        { "direction": "left", "to": "south-hall-3" }
+      ]
+    },
+    {
+      "id": "south-lobby",
+      "image": "photos/South_Lobby.jpg",
+      "map": { "x": 310, "y": 250, "heading": 90 },
+      "label": "South Lobby",
+      "rooms": [],
+      "keywords": ["stairs"],
+      "links": [
+        { "direction": "right", "to": "south-lobby-exit" },
+        { "direction": "back", "to": "south-hall-3" }
+      ]
+    },
+    {
+      "id": "south-lobby-exit",
+      "image": "photos/South_Lobby_Exit.jpg",
+      "map": { "x": 319, "y": 245, "heading": 180 },
+      "label": "South Lobby (west exit)",
+      "rooms": [],
+      "keywords": ["exit"],
+      "links": [
+        { "direction": "left", "to": "south-lobby" }
+      ]
+    },
+    {
+      "id": "commons-corner",
+      "image": "photos/Commons_Corner.jpg",
+      "map": { "x": 104, "y": 193, "heading": 60 },
+      "label": "Commons (northwest corner)",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "undergrad-advising" },
+        { "direction": "left", "to": "lobby-doors" },
+        { "direction": "right", "to": "commons-1" },
+        { "direction": "turn", "to": "hallway" },
+        { "direction": "back", "to": "hall-arches" }
       ]
     },
     {
       "id": "undergrad-advising",
       "image": "photos/Undergrad_Advising.jpg",
-      "map": { "x": 142, "y": 167, "heading": 0 },
+      "map": { "x": 103, "y": 174, "heading": 0 },
       "label": "Undergrad Advising",
       "rooms": ["Undergrad Advising"],
       "keywords": ["advising", "advisor", "academic", "major"],
-      "links": [{ "direction": "back", "to": "career-internship-center" }]
+      "links": [
+        { "direction": "back", "to": "commons-corner" }
+      ]
+    },
+    {
+      "id": "hall-arches",
+      "image": "photos/Hall_Arches.jpg",
+      "map": { "x": 104, "y": 205, "heading": 0 },
+      "label": "Hallway by the Commons",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "commons-corner" },
+        { "direction": "left", "to": "door-100b" },
+        { "direction": "back", "to": "west-hall" }
+      ]
+    },
+    {
+      "id": "door-100b",
+      "image": "photos/Door_100B.jpg",
+      "map": { "x": 103, "y": 218, "heading": 270 },
+      "label": "100B Communications",
+      "rooms": ["100B"],
+      "links": [
+        { "direction": "left", "to": "door-100a" },
+        { "direction": "right", "to": "hall-arches" },
+        { "direction": "turn", "to": "communications-100b" }
+      ]
+    },
+    {
+      "id": "door-100a",
+      "image": "photos/Door_100A.jpg",
+      "map": { "x": 103, "y": 231, "heading": 270 },
+      "label": "100A Electrical",
+      "rooms": ["100A"],
+      "links": [
+        { "direction": "left", "to": "west-hall" },
+        { "direction": "turn", "to": "electrical-100a" },
+        { "direction": "back", "to": "door-100b" }
+      ]
+    },
+    {
+      "id": "west-hall",
+      "image": "photos/Hall_West.jpg",
+      "map": { "x": 103, "y": 248, "heading": 0 },
+      "label": "West Hallway",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "hall-arches" },
+        { "direction": "left", "to": "door-100a" },
+        { "direction": "right", "to": "restroom-entrance" },
+        { "direction": "turn", "to": "suite-120" },
+        { "direction": "back", "to": "nstp-hall" }
+      ]
+    },
+    {
+      "id": "nstp-hall",
+      "image": "photos/Hall_NSTP.jpg",
+      "map": { "x": 101, "y": 268, "heading": 0 },
+      "label": "Hallway by Suite 120",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "west-hall" },
+        { "direction": "turn", "to": "suite-134" },
+        { "direction": "back", "to": "west-entrance" }
+      ]
+    },
+    {
+      "id": "west-entrance",
+      "image": "photos/West_Entrance.jpg",
+      "map": { "x": 97, "y": 286, "heading": 0 },
+      "label": "West Entrance",
+      "rooms": [],
+      "keywords": ["entrance"],
+      "links": [
+        { "direction": "forward", "to": "nstp-hall" },
+        { "direction": "turn", "to": "side-entrance" },
+        { "direction": "back", "to": "west-entrance-outside" }
+      ]
+    },
+    {
+      "id": "west-entrance-outside",
+      "image": "photos/West_Entrance_Outside.jpg",
+      "map": { "x": 97, "y": 310, "heading": 0 },
+      "label": "West Entrance (outside)",
+      "rooms": [],
+      "keywords": ["outside", "entrance"],
+      "links": [
+        { "direction": "forward", "to": "west-entrance" }
+      ]
+    },
+    {
+      "id": "hallway",
+      "image": "photos/Hallway.jpg",
+      "map": { "x": 103, "y": 201, "heading": 180 },
+      "label": "Hallway",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "communications-100b" },
+        { "direction": "left", "to": "commons-1" },
+        { "direction": "turn", "to": "commons-corner" }
+      ]
+    },
+    {
+      "id": "communications-100b",
+      "image": "photos/100B_Communications.jpg",
+      "map": { "x": 104, "y": 214, "heading": 240 },
+      "label": "Hallway by 100B",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "electrical-100a" },
+        { "direction": "left", "to": "restroom-entrance" },
+        { "direction": "right", "to": "door-100b" },
+        { "direction": "back", "to": "hallway" }
+      ]
+    },
+    {
+      "id": "electrical-100a",
+      "image": "photos/100A_Electrical.jpg",
+      "map": { "x": 104, "y": 226, "heading": 215 },
+      "label": "Hallway by 100A",
+      "rooms": [],
+      "links": [
+        { "direction": "forward", "to": "suite-120" },
+        { "direction": "right", "to": "door-100a" },
+        { "direction": "back", "to": "communications-100b" }
+      ]
+    },
+    {
+      "id": "restroom-entrance",
+      "image": "photos/Restroom_Entrance.jpg",
+      "map": { "x": 104, "y": 222, "heading": 90 },
+      "label": "Restrooms",
+      "rooms": [],
+      "keywords": ["restroom", "bathroom", "toilet"],
+      "links": [
+        { "direction": "left", "to": "communications-100b" },
+        { "direction": "right", "to": "west-hall" }
+      ]
     },
     {
       "id": "suite-120",
       "image": "photos/Suite120.jpg",
-      "map": { "x": 288, "y": 262, "heading": 180 },
+      "map": { "x": 103, "y": 253, "heading": 200 },
       "label": "Near Suite 120",
       "rooms": ["120"],
-      "links": [{ "direction": "back", "to": "broad-view-commons" }]
+      "keywords": ["new student", "transfer"],
+      "links": [
+        { "direction": "forward", "to": "suite-134" },
+        { "direction": "turn", "to": "west-hall" },
+        { "direction": "back", "to": "electrical-100a" }
+      ]
+    },
+    {
+      "id": "suite-134",
+      "image": "photos/Suite134.jpg",
+      "map": { "x": 101, "y": 265, "heading": 135 },
+      "label": "Near Suite 134",
+      "rooms": ["134"],
+      "links": [
+        { "direction": "right", "to": "side-entrance" },
+        { "direction": "turn", "to": "nstp-hall" },
+        { "direction": "back", "to": "suite-120" }
+      ]
+    },
+    {
+      "id": "side-entrance",
+      "image": "photos/Side_Entrance.jpg",
+      "map": { "x": 97, "y": 278, "heading": 180 },
+      "label": "West Doors",
+      "rooms": [],
+      "keywords": ["exit"],
+      "links": [
+        { "direction": "turn", "to": "west-entrance" },
+        { "direction": "back", "to": "suite-134" }
+      ]
     }
   ]
 }

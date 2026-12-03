@@ -1,10 +1,11 @@
-const SYMBOLS = { forward: "↑", back: "↓", left: "←", right: "→" };
+const SYMBOLS = { forward: "↑", back: "↓", left: "←", right: "→", turn: "↻" };
 
 const LABELS = {
     forward: "Go forward",
     back: "Go back",
     left: "Go left",
     right: "Go right",
+    turn: "Turn around",
 };
 
 // Draws one button per link. If a link has x and y (percent of the image),
