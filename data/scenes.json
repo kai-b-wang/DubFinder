@@ -385,7 +385,7 @@
       "image": "photos/Restroom_Entrance.jpg",
       "map": { "x": 104, "y": 222, "heading": 90 },
       "label": "Restrooms",
-      "rooms": [],
+      "rooms": ["Restrooms"],
       "keywords": ["restroom", "bathroom", "toilet"],
       "links": [
         { "direction": "left", "to": "communications-100b" },
