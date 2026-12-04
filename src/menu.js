@@ -7,7 +7,9 @@ function displayName(room) {
     return /^\d/.test(String(room)) ? "Suite " + room : String(room);
 }
 
-export function buildRoomMenu(scenes, onSelect) {
+// onFreeText(text) is called on Enter when no room in the list matches,
+// so places like "restroom" or "elevator" can still be found.
+export function buildRoomMenu(scenes, onSelect, onFreeText) {
     const list = document.getElementById("room-list");
     const search = document.getElementById("room-search");
     const noResults = document.getElementById("no-results");
@@ -55,11 +57,12 @@ export function buildRoomMenu(scenes, onSelect) {
         noResults.hidden = visible > 0;
     });
 
-    // Enter in the search box goes to the first visible match
+    // Enter goes to the first visible room, or searches all places
     search.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter") return;
+        if (e.key !== "Enter" || !search.value.trim()) return;
         const first = items.find((i) => !i.el.hidden);
         if (first) onSelect(first.room, first.sceneId);
+        else if (onFreeText) onFreeText(search.value);
     });
 }
 

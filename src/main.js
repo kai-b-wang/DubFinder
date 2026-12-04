@@ -2,7 +2,7 @@ import { showScene, getCurrentSceneId, initViewer } from "./viewer.js";
 import { findPath } from "./pathfinding.js";
 import { buildRoomMenu, setActiveRoom } from "./menu.js";
 import { initMinimap } from "./minimap.js";
-import { findDestination } from "./ask.js";   // <-- NEW
+import { findDestination } from "./ask.js";
 
 const STEP_DELAY_MS = 950;   // longer than the photo transition
 let walkId = 0;       // incremented to cancel an in-progress walk
@@ -22,23 +22,9 @@ async function init() {
 
     data.scenes.forEach((s) => (sceneMap[s.id] = s));
 
-    buildRoomMenu(data.scenes, goToRoom);
+    buildRoomMenu(data.scenes, goToRoom, (text) => askWhere(text, data.scenes));
     initViewer(data.scenes);
     initMinimap(data.scenes);
-
-    // ---- NEW: "Where do you want to go?" box ----
-    const askBox = document.getElementById("ask-box");
-    askBox.addEventListener("keydown", async (e) => {
-        if (e.key !== "Enter" || !askBox.value.trim()) return;
-        setStatus("Thinking...");
-        const dest = await findDestination(askBox.value, data.scenes);
-        if (!dest) {
-            setStatus("Couldn't find that place. Try a room number or name.", 2500);
-            return;
-        }
-        goToRoom(dest.label, dest.id);
-    });
-    // ---- end NEW ----
 
     // Keep the menu highlight in sync whenever the scene changes
     document.addEventListener("scenechange", (e) => setActiveRoom(e.detail.id));
@@ -47,6 +33,17 @@ async function init() {
     const startId = data.scenes[0].id;
     showScene(startId);
     setActiveRoom(startId);
+}
+
+// Free text that matches no room in the list, e.g. "restroom"
+async function askWhere(text, scenes) {
+    setStatus("Thinking...");
+    const dest = await findDestination(text, scenes);
+    if (!dest) {
+        setStatus("Couldn't find that place. Try a room number or name.", 2500);
+        return;
+    }
+    goToRoom(dest.label, dest.id);
 }
 
 // Click a room -> walk the BFS path scene by scene

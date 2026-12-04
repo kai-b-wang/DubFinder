@@ -13,10 +13,9 @@
 <body>
   <aside id="sidebar">
     <h2>Rooms</h2>
-    <input id="ask-box" type="text" placeholder="Where do you want to go?" autocomplete="off" />
-    <input id="room-search" type="search" placeholder="Search room..." autocomplete="off" />
+    <input id="room-search" type="search" placeholder="Where do you want to go?" aria-label="Where do you want to go?" autocomplete="off" />
     <ul id="room-list"></ul>
-    <p id="no-results" hidden>No matching rooms</p>
+    <p id="no-results" hidden>No matching rooms. Press Enter to search all places.</p>
   </aside>
   <main id="viewer">
     <div id="photos"></div>
