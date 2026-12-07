@@ -1,6 +1,7 @@
-// Matches free text to a destination scene using words in labels and rooms.
+// Matches free text to a destination scene using words in labels, rooms, and keywords.
 export function matchDestination(query, scenes) {
-    const words = query.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+    const words = query.toLowerCase().split(/\W+/).filter((w) => w.length >= 2);
+    if (words.length === 0) return null;
     let best = null, bestScore = 0;
     for (const s of scenes) {
         const text = (s.label + " " + (s.rooms || []).join(" ") + " " + (s.keywords || []).join(" ")).toLowerCase();

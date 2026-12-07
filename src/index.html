@@ -9,25 +9,40 @@
   <link rel="stylesheet" href="arrows.css" />
   <link rel="stylesheet" href="menu.css" />
   <link rel="stylesheet" href="minimap.css" />
+  <link rel="stylesheet" href="nav.css" />
 </head>
 <body>
   <aside id="sidebar">
-    <h2>Rooms</h2>
-    <input id="room-search" type="search" placeholder="Where do you want to go?" aria-label="Where do you want to go?" autocomplete="off" />
+    <h2>DubFinder</h2>
+    <div class="route-inputs">
+      <label class="field-label" for="from-select">From</label>
+      <div class="from-row">
+        <select id="from-select" aria-label="Starting location"></select>
+        <button id="from-reset" type="button" title="Reset to current location" hidden>Current</button>
+      </div>
+      <label class="field-label" for="room-search">To</label>
+      <input id="room-search" type="search" placeholder="Room or place in MGH..." aria-label="Where do you want to go?" autocomplete="off" />
+    </div>
     <ul id="room-list"></ul>
-    <p id="no-results" hidden>No matching rooms. Press Enter to search all places.</p>
+    <p id="no-results" hidden>No matching places. Press Enter to search all locations.</p>
   </aside>
   <main id="viewer">
     <div id="photos"></div>
     <div id="arrows"></div>
     <div id="scene-label"></div>
     <div id="status" hidden></div>
+    <section id="nav-banner" aria-live="polite" hidden></section>
     <figure id="minimap">
+      <div class="minimap-header">
+        <span class="minimap-title">MGH Floor 1</span>
+        <button id="minimap-toggle" type="button" aria-label="Expand minimap" aria-expanded="false" title="Expand minimap"></button>
+      </div>
       <div class="map">
         <img src="../data/mgh-floor1.png" alt="Floor plan of Mary Gates Hall, floor 1" />
         <svg id="minimap-overlay" aria-hidden="true"></svg>
       </div>
-      <figcaption>MGH Floor 1 · UW plan from 2007 · ← North</figcaption>
+      <div id="minimap-stop-bar" hidden></div>
+      <figcaption>UW plan from 2007 · ← North · Click a dot for options</figcaption>
     </figure>
   </main>
   <script type="module" src="main.js"></script>

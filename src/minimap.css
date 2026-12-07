@@ -4,38 +4,244 @@
     bottom: 16px;
     width: 320px;
     margin: 0;
-    padding: 6px;
-    background: rgba(255, 255, 255, 0.92);
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-    z-index: 6;
-    pointer-events: none;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    z-index: 8;
+    pointer-events: auto;
+    transition: width 0.25s ease, box-shadow 0.25s ease;
 }
 
-#minimap .map { position: relative; }
-#minimap img { display: block; width: 100%; }
-#minimap-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#minimap.expanded {
+    width: min(640px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    z-index: 15;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.minimap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding: 0 2px;
+}
+
+.minimap-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #32006e;
+}
+
+#minimap-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid rgba(50, 0, 110, 0.2);
+    border-radius: 5px;
+    background: white;
+    color: #32006e;
+    cursor: pointer;
+}
+
+#minimap-toggle:hover {
+    background: #f1ebf8;
+}
+
+#minimap-toggle svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+#minimap .map {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#minimap img { display: block; width: 100%; user-select: none; }
+#minimap-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
 #minimap figcaption {
+    margin-top: 4px;
     font-size: 11px;
     text-align: center;
     color: #32006e;
 }
 
-#minimap .stop { fill: #32006e; }
+/* Clickable stops */
+#minimap .stop-node { cursor: pointer; }
+#minimap .stop-hit { fill: transparent; }
+#minimap .stop { fill: #32006e; transition: r 0.15s, fill 0.15s; }
+#minimap .stop-node:hover .stop { fill: #1a73e8; r: 4.5; }
+#minimap .stop-node.on-route .stop { fill: white; stroke: #174ea6; stroke-width: 1.4; r: 3; }
+#minimap .stop-node.selected .stop { fill: #fbbc04; stroke: #32006e; stroke-width: 1.5; r: 4.8; }
+
+/* Google Maps-style traced route */
+#minimap .route-completed {
+    fill: none;
+    stroke: #8ab4f8;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 4 4;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+#minimap .route-casing {
+    fill: none;
+    stroke: #174ea6;
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+#minimap .route-line {
+    fill: none;
+    stroke: #4285f4;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+#minimap .route-flow {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.72);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 4 10;
+    animation: route-dash 1s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes route-dash {
+    to { stroke-dashoffset: -14; }
+}
+
+#minimap .route-start {
+    fill: #1e8e3e;
+    stroke: white;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+#minimap .route-dest-pulse {
+    fill: rgba(234, 67, 53, 0.28);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dest-pulse 1.8s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes dest-pulse {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+#minimap .route-dest { pointer-events: none; }
+#minimap .route-dest .pin-body {
+    fill: #ea4335;
+    stroke: white;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+#minimap .route-dest .pin-dot { fill: white; }
+
+/* Current position marker */
 #minimap .you { fill: #1a73e8; stroke: white; stroke-width: 2.5; }
 #minimap .cone { fill: #1a73e8; opacity: 0.45; }
-#minimap .marker { transition: transform 0.7s ease-in-out; }
+#minimap .marker {
+    transition: transform 0.7s ease-in-out;
+    pointer-events: none;
+}
+
+/* Quick action bar when a minimap stop is clicked */
+#minimap-stop-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #f5f1fa;
+    border: 1px solid rgba(50, 0, 110, 0.16);
+    border-radius: 6px;
+    font-size: 12px;
+    color: #202124;
+}
+
+#minimap-stop-bar[hidden] {
+    display: none;
+}
+
+.stop-bar-name {
+    font-weight: 600;
+    color: #32006e;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.stop-bar-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.stop-btn {
+    padding: 3px 7px;
+    border: 1px solid #d0c7de;
+    border-radius: 4px;
+    background: white;
+    color: #32006e;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stop-btn:hover {
+    background: #ece5f6;
+}
+
+.stop-btn.primary {
+    background: #1a73e8;
+    border-color: #1a73e8;
+    color: white;
+}
+
+.stop-btn.primary:hover {
+    background: #1557b0;
+}
+
+.stop-btn.close {
+    padding: 2px 6px;
+    color: #5f6368;
+}
 
 @media (max-width: 1100px) {
-    #minimap { width: 200px; }
+    #minimap { width: 220px; }
+    #minimap.expanded { width: min(540px, calc(100% - 24px)); }
 }
 
 @media (max-width: 600px) {
-    #minimap { width: 150px; right: 8px; bottom: 8px; padding: 4px; }
+    #minimap { width: 170px; right: 8px; bottom: 8px; padding: 5px; }
+    #minimap.expanded { width: calc(100% - 16px); }
     #minimap figcaption { font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #minimap .marker { transition: none; }
+    #minimap .marker,
+    #minimap { transition: none; }
+    #minimap .route-flow,
+    #minimap .route-dest-pulse { animation: none; }
 }

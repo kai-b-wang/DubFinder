@@ -26,6 +26,7 @@ export function renderArrows(links, onNavigate, getLabel) {
     links.forEach((link) => {
         const btn = document.createElement("button");
         btn.className = "arrow " + link.direction;
+        btn.dataset.to = link.to;
         btn.innerHTML = link.direction === "turn" ? TURN : CHEVRON;
         btn.style.setProperty("--angle", (ANGLES[link.direction] || 0) + "deg");
 
@@ -42,5 +43,12 @@ export function renderArrows(links, onNavigate, getLabel) {
 
         btn.addEventListener("click", () => onNavigate(link.to));
         (custom ? container : floor).appendChild(btn);
+    });
+}
+
+export function highlightNextArrow(targetSceneId) {
+    const buttons = document.querySelectorAll("#arrows button.arrow");
+    buttons.forEach((btn) => {
+        btn.classList.toggle("route-next", Boolean(targetSceneId) && btn.dataset.to === targetSceneId);
     });
 }
